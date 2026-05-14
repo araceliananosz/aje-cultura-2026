@@ -1,801 +1,118 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>AJE DNA — Centro de Comando Cultura 2026</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
-:root{
-  --g:#1D4226;--gl:#2B5E35;--gll:#3A7A48;--o:#E8841A;--ol:#F5A623;
-  --w:#FFFFFF;--red:#B82020;--blu:#1A4A8A;--bk:#080E09;--mid:#4A6B52;
-  --sidebar:230px;--hdr:52px;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--bk);color:var(--w);overflow:hidden;}
-.app{display:grid;grid-template-columns:var(--sidebar) 1fr;grid-template-rows:var(--hdr) 1fr;height:100vh;}
-
-/* TOPBAR */
-.topbar{grid-column:1/-1;background:var(--g);display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,0.07);}
-.logo{width:36px;height:36px;background:var(--ol);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--g);flex-shrink:0;letter-spacing:1px;font-family:'Outfit',sans-serif;}
-.topbar-brand{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ol);font-weight:300;letter-spacing:4px;text-transform:uppercase;line-height:1;}
-.topbar-sub{font-size:9px;color:rgba(255,255,255,0.28);margin-top:3px;letter-spacing:2px;font-family:'Outfit',sans-serif;font-weight:300;}
-.topbar-right{margin-left:auto;display:flex;align-items:center;gap:18px;}
-.climate-widget{display:flex;align-items:center;gap:8px;}
-.cw-label{font-size:9px;color:rgba(255,255,255,0.38);letter-spacing:1px;}
-.cw-val{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ol);}
-.cw-bar{width:72px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
-.cw-fill{height:100%;border-radius:2px;background:var(--ol);}
-.badge{background:var(--o);color:var(--w);font-size:9px;font-weight:600;padding:3px 10px;border-radius:99px;letter-spacing:1.5px;}
-
-/* SIDEBAR */
-.sidebar{background:#0D1A0F;border-right:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;overflow-y:auto;}
-.sidebar::-webkit-scrollbar{width:2px;}.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);}
-.s-section{font-size:8px;color:rgba(255,255,255,0.2);letter-spacing:4px;padding:13px 14px 3px;font-weight:600;font-family:'Outfit',sans-serif;}
-.nav{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 12px;cursor:pointer;border-left:3px solid transparent;transition:all .12s;user-select:none;}
-.nav:hover{background:rgba(255,255,255,0.035);}
-.nav.on{background:rgba(232,132,26,0.1);border-left-color:var(--o);}
-.nav-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
-.nav-label{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.3;font-family:'Outfit',sans-serif;font-weight:300;}
-.nav.on .nav-label{color:var(--w);font-weight:500;}
-.nav-dot{width:5px;height:5px;border-radius:50%;margin-left:auto;flex-shrink:0;}
-.sidebar-footer{margin-top:auto;padding:13px 14px;border-top:1px solid rgba(255,255,255,0.05);}
-.sidebar-quote{font-family:'Cormorant Garamond',serif;font-size:10px;color:rgba(255,255,255,0.22);font-style:italic;line-height:1.7;letter-spacing:0.3px;}
-
-/* MAIN */
-.main{overflow-y:auto;background:#0A120B;}
-.main::-webkit-scrollbar{width:3px;}.main::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);}
-.panel{display:none;animation:fi .18s ease;}
-.panel.on{display:block;}
-@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-
-/* PANEL PARTS */
-.ph{padding:20px 26px 16px;}
-.ph h2{font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--w);font-weight:300;letter-spacing:0.5px;}
-.ph p{font-size:11px;color:rgba(255,255,255,0.38);margin-top:4px;}
-.pb{padding:0 26px 26px;}
-
-/* CARDS */
-.card{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.07);border-radius:10px;padding:15px;}
-.card+.card{margin-top:11px;}
-.ct{font-size:8.5px;color:rgba(255,255,255,0.28);letter-spacing:3.5px;font-weight:600;margin-bottom:10px;font-family:'Outfit',sans-serif;text-transform:uppercase;}
-.card-o{background:rgba(232,132,26,0.1);border:0.5px solid rgba(232,132,26,0.25);border-radius:10px;padding:15px;}
-.card-g{background:rgba(43,94,53,0.18);border:0.5px solid rgba(58,122,72,0.3);border-radius:10px;padding:15px;}
-.card-r{background:rgba(184,32,32,0.14);border:0.5px solid rgba(184,32,32,0.3);border-radius:10px;padding:15px;}
-.card-b{background:rgba(26,74,138,0.18);border:0.5px solid rgba(26,74,138,0.3);border-radius:10px;padding:15px;}
-
-/* GRIDS */
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-
-/* STAT CARDS */
-.stat{border-radius:10px;padding:15px 14px;}
-.stat-n{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--ol);font-weight:300;letter-spacing:-0.5px;}
-.stat-l{font-size:11px;color:rgba(255,255,255,0.48);margin-top:5px;line-height:1.35;}
-.s-g{background:rgba(43,94,53,0.25);border:0.5px solid rgba(58,122,72,0.35);}
-.s-o{background:rgba(232,132,26,0.15);border:0.5px solid rgba(232,132,26,0.3);}
-.s-r{background:rgba(184,32,32,0.2);border:0.5px solid rgba(184,32,32,0.35);}
-.s-d{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);}
-
-/* ROW ITEMS */
-.row{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,0.05);}
-.row:last-child{border-bottom:none;}
-.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
-.row-t{font-size:12px;color:var(--w);font-weight:400;}
-.row-s{font-size:10px;color:rgba(255,255,255,0.38);margin-top:2px;}
-
-/* BARS */
-.bar-bg{background:rgba(255,255,255,0.07);border-radius:2px;height:5px;overflow:hidden;margin-top:4px;}
-.bar-f{height:100%;border-radius:2px;}
-
-/* TAGS */
-.tag{display:inline-block;font-size:9px;padding:2px 7px;border-radius:99px;font-weight:600;}
-
-/* QUOTE */
-.quote{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ol);font-style:italic;line-height:1.65;text-align:center;padding:14px 18px;font-weight:300;}
-
-/* PILAR */
-.pilar{border-radius:9px;overflow:hidden;margin-bottom:8px;}
-.pilar-h{padding:11px 15px;display:flex;align-items:center;gap:10px;cursor:pointer;}
-.pilar-h:hover{filter:brightness(1.08);}
-.pilar-n{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--w);font-weight:700;flex-shrink:0;}
-.pilar-t{font-size:13px;color:var(--w);font-weight:500;flex:1;}
-.pilar-b{padding:10px 15px;background:rgba(0,0,0,0.18);}
-
-/* TIMELINE */
-.tl{display:flex;gap:0;margin-bottom:9px;border-radius:8px;overflow:hidden;}
-.tl-q{width:85px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;flex-shrink:0;}
-.tl-q .qn{font-size:17px;font-weight:700;}
-.tl-q .qs{font-size:8px;opacity:.7;letter-spacing:1px;margin-top:2px;text-align:center;}
-.tl-items{flex:1;padding:10px 14px;background:rgba(255,255,255,0.03);border-top:0.5px solid rgba(255,255,255,0.06);border-bottom:0.5px solid rgba(255,255,255,0.06);border-right:0.5px solid rgba(255,255,255,0.06);}
-.tl-item{font-size:11px;color:rgba(255,255,255,0.72);padding:3px 0;display:flex;gap:6px;}
-.tl-item span{color:var(--o);flex-shrink:0;}
-
-/* KPI TABLE */
-.krow{display:grid;gap:6px;padding:7px 10px;border-radius:6px;margin-bottom:3px;align-items:center;}
-.krow.kh{background:rgba(255,255,255,0.05);font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:1px;font-weight:600;}
-.krow.kb{background:rgba(255,255,255,0.02);}
-
-/* ORGAN */
-.organ-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.organ{border-radius:9px;padding:13px;cursor:pointer;transition:all .15s;border:0.5px solid rgba(255,255,255,0.06);}
-.organ:hover{border-color:rgba(232,132,26,0.4);transform:translateY(-1px);}
-.organ.sel{border-color:var(--o);}
-
-/* LEVEL STRIP */
-.lvl-strip{display:flex;border-radius:9px;overflow:hidden;margin-bottom:12px;}
-.lvl-item{flex:1;padding:11px 8px;text-align:center;cursor:pointer;transition:filter .12s;}
-.lvl-item:hover{filter:brightness(1.1);}
-
-/* CHALLENGE */
-.challenge{background:rgba(255,255,255,0.025);border-radius:9px;padding:12px 14px;margin-bottom:7px;cursor:pointer;border-left:4px solid;transition:background .12s;}
-.challenge:hover{background:rgba(255,255,255,0.05);}
-
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.pulse{animation:pulse 2s ease-in-out infinite;}
-</style>
-</head>
-<body>
-<div class="app">
-
-<!-- TOPBAR -->
-<header class="topbar">
-  <div class="logo" style="font-family:'Outfit',sans-serif;font-weight:700;font-size:10px;letter-spacing:0.5px;">AJE</div>
-  <div style="display:flex;flex-direction:column;gap:2px;">
-    <div class="topbar-brand">ADN &amp; CULTURA</div>
-    <div class="topbar-sub" style="font-family:'Outfit',sans-serif;letter-spacing:2px;font-size:9px;font-weight:400;color:rgba(255,255,255,0.3);">CENTRO DE COMANDO &nbsp;·&nbsp; PROTOCOLO FAMILIAR 7.8(c)</div>
-  </div>
-  <div class="topbar-right">
-    <div class="climate-widget">
-      <div class="cw-label">CLIMA</div>
-      <div class="cw-val">85.7%</div>
-      <div class="cw-bar"><div class="cw-fill" style="width:85.7%;"></div></div>
-      <div class="cw-label">META 90%</div>
-    </div>
-    <div class="badge pulse">MAYO 2026</div>
-  </div>
-</header>
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <div class="s-section">VISIÓN GENERAL</div>
-  <div class="nav on" onclick="go('home')" id="ni-home"><div class="nav-icon" style="background:rgba(232,132,26,.2)">🏠</div><div class="nav-label">Dashboard principal</div><div class="nav-dot" style="background:var(--o)"></div></div>
-  <div class="nav" onclick="go('paradoja')" id="ni-paradoja"><div class="nav-icon" style="background:rgba(184,32,32,.2)">⚡</div><div class="nav-label">La paradoja AJE</div></div>
-
-  <div class="s-section">DIAGNÓSTICO</div>
-  <div class="nav" onclick="go('clima')" id="ni-clima"><div class="nav-icon" style="background:rgba(43,94,53,.3)">📊</div><div class="nav-label">Encuesta de clima 2025</div><div class="nav-dot" style="background:var(--gll)"></div></div>
-  <div class="nav" onclick="go('desafios')" id="ni-desafios"><div class="nav-icon" style="background:rgba(184,32,32,.2)">🎯</div><div class="nav-label">Los 6 desafíos</div></div>
-  <div class="nav" onclick="go('instalaciones')" id="ni-instalaciones"><div class="nav-icon" style="background:rgba(140,10,10,.25)">🏢</div><div class="nav-label">Instalaciones — análisis</div><div class="nav-dot" style="background:var(--red)"></div></div>
-
-  <div class="s-section">ESTRATEGIA</div>
-  <div class="nav" onclick="go('aje20')" id="ni-aje20"><div class="nav-icon" style="background:rgba(232,132,26,.2)">🚀</div><div class="nav-label">AJE 2.0 — Cultura × Negocio</div></div>
-  <div class="nav" onclick="go('cuerpo')" id="ni-cuerpo"><div class="nav-icon" style="background:rgba(58,122,72,.25)">🫀</div><div class="nav-label">El cuerpo AJE</div></div>
-  <div class="nav" onclick="go('pilares')" id="ni-pilares"><div class="nav-icon" style="background:rgba(26,74,138,.25)">🏛️</div><div class="nav-label">6 pilares del negocio</div></div>
-  <div class="nav" onclick="go('madurez')" id="ni-madurez"><div class="nav-icon" style="background:rgba(83,74,183,.25)">📈</div><div class="nav-label">Madurez cultural</div></div>
-
-  <div class="s-section">PLAN 2026</div>
-  <div class="nav" onclick="go('focos')" id="ni-focos"><div class="nav-icon" style="background:rgba(232,132,26,.2)">🗓️</div><div class="nav-label">7 focos del plan cultura</div></div>
-  <div class="nav" onclick="go('iniciativas')" id="ni-iniciativas"><div class="nav-icon" style="background:rgba(83,74,183,.2)">📋</div><div class="nav-label">9 pilares TH 2026</div><div class="nav-dot" style="background:#7B6FD4"></div></div>
-  <div class="nav" onclick="go('roadmap')" id="ni-roadmap"><div class="nav-icon" style="background:rgba(43,94,53,.3)">🗺️</div><div class="nav-label">Roadmap Q2–Q4</div></div>
-  <div class="nav" onclick="go('ecuacion')" id="ni-ecuacion"><div class="nav-icon" style="background:rgba(58,122,72,.3)">⚖️</div><div class="nav-label">Ecuación al 90%</div></div>
-
-  <div class="s-section">PROGRAMA ADN</div>
-  <div class="nav" onclick="go('embajadores')" id="ni-embajadores"><div class="nav-icon" style="background:rgba(83,74,183,.25)">⭐</div><div class="nav-label">Embajadores del ADN</div></div>
-  <div class="nav" onclick="go('kpis_adn')" id="ni-kpis_adn"><div class="nav-icon" style="background:rgba(43,94,53,.25)">📐</div><div class="nav-label">KPIs del ADN</div></div>
-  <div class="nav" onclick="go('beneficios')" id="ni-beneficios"><div class="nav-icon" style="background:rgba(232,132,26,.2)">🎁</div><div class="nav-label">Beneficios & niveles</div></div>
-
-  <div class="s-section">TH & OBJETIVOS</div>
-  <div class="nav" onclick="go('kpis_th')" id="ni-kpis_th"><div class="nav-icon" style="background:rgba(184,32,32,.2)">🔍</div><div class="nav-label">KPIs TH 2025 vs 2026</div><div class="nav-dot" style="background:var(--red)"></div></div>
-
-  <div class="s-section">CONSEJO DE FAMILIA</div>
-  <div class="nav" onclick="go('consejo')" id="ni-consejo"><div class="nav-icon" style="background:rgba(176,90,10,.25)">👨‍👩‍👧‍👦</div><div class="nav-label">Rol del Consejo</div></div>
-
-  <div class="sidebar-footer">
-    <div class="sidebar-quote">"Empezamos siendo familia. Hoy somos +10,000. El ADN no se escala solo — se cuida."</div>
-  </div>
-</aside>
-
-<!-- MAIN -->
-<main class="main">
-
-<!-- ══ HOME ══ -->
-<div class="panel on" id="p-home">
-  <div class="ph" style="background:linear-gradient(135deg,#1D4226,#2B5E35)">
-    <h2>Centro de Comando — Cultura & ADN AJE 2026</h2>
-    <p>9,266 respuestas · 10,061 colaboradores · 92.1% participación · Febrero 2026</p>
-  </div>
-  <div class="pb" style="padding-top:18px">
-    <div class="g4" style="margin-bottom:10px">
-      <div class="stat s-g"><div class="stat-n">85.7%</div><div class="stat-l">Índice de clima global<br>Meta 2026: ≥90%</div></div>
-      <div class="stat s-g"><div class="stat-n">93.1%</div><div class="stat-l">Orgullo de trabajar en AJE<br>El activo más poderoso</div></div>
-      <div class="stat s-g"><div class="stat-n">94.3%</div><div class="stat-l">Compromiso organizacional<br>El más alto de la encuesta</div></div>
-      <div class="stat s-o"><div class="stat-n">85.5</div><div class="stat-l">eNPS — embajadores<br>potenciales</div></div>
-    </div>
-    <div class="g4" style="margin-bottom:14px">
-      <div class="stat s-r"><div class="stat-n" style="font-size:22px">15.9%</div><div class="stat-l">Neg. instalaciones<br>Ítem más doloroso</div></div>
-      <div class="stat s-r"><div class="stat-n" style="font-size:22px">25.1%</div><div class="stat-l">Rotación voluntaria 2025<br>Meta era 18%</div></div>
-      <div class="stat s-r"><div class="stat-n" style="font-size:22px">72.3%</div><div class="stat-l">Crecimiento profesional<br>Número más bajo</div></div>
-      <div class="stat s-o"><div class="stat-n" style="font-size:22px">9.7%</div><div class="stat-l">Segmento neutro<br>La palanca al 90%</div></div>
-    </div>
-    <div class="card-o" style="margin-bottom:12px"><div class="quote">"La gente ama AJE a pesar de las condiciones materiales — no gracias a ellas.<br>Ese amor es nuestro activo más valioso. Y también una deuda."</div></div>
-    <div class="g2">
-      <div class="card">
-        <div class="ct">ESTADO DEL PLAN — MAYO 2026</div>
-        <div id="home-estado"></div>
-      </div>
-      <div class="card">
-        <div class="ct">HITOS RECIENTES</div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">✓ Book ADN AJE desplegado</div><div class="row-s">23 de abril 2026 · 5 valores · 15 comportamientos</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div><div class="row-t">Roadmap TH 2026 en revisión — Q2</div><div class="row-s">9 pilares · Retos Q2 activos · Nuevos retos IA</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div><div class="row-t">Embajadores del ADN — piloto Q2</div><div class="row-s">30–50 personas · 3–4 países · Score ADN</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--red)"></div><div><div class="row-t">KPIs de cultura: no integrados en CRECER 2026</div><div class="row-s">Pendiente aprobación · Plan de ajuste listo</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--red)"></div><div><div class="row-t">Comité Global de Cultura — por constituir</div><div class="row-s">Necesita mandato del Consejo / liderazgo ejecutivo</div></div></div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <div class="ct">ECUACIÓN AL 90% — RESUMEN</div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <div style="background:rgba(176,112,16,.3);border-radius:8px;padding:10px 14px;text-align:center"><div style="font-size:20px;color:var(--ol);font-family:'Cormorant Garamond',serif">85.7%</div><div style="font-size:10px;color:rgba(255,255,255,.5)">Hoy</div></div>
-        <div style="color:rgba(255,255,255,.3);font-size:16px">+</div>
-        <div style="background:rgba(43,94,53,.3);border-radius:8px;padding:10px 14px;text-align:center"><div style="font-size:20px;color:var(--ol);font-family:'Cormorant Garamond',serif">+2.5</div><div style="font-size:10px;color:rgba(255,255,255,.5)">Reconoc+neutros</div></div>
-        <div style="color:rgba(255,255,255,.3);font-size:16px">+</div>
-        <div style="background:rgba(43,94,53,.25);border-radius:8px;padding:10px 14px;text-align:center"><div style="font-size:20px;color:var(--ol);font-family:'Cormorant Garamond',serif">+1.5</div><div style="font-size:10px;color:rgba(255,255,255,.5)">Desarrollo</div></div>
-        <div style="color:rgba(255,255,255,.3);font-size:16px">+</div>
-        <div style="background:rgba(29,66,38,.4);border-radius:8px;padding:10px 14px;text-align:center"><div style="font-size:20px;color:var(--ol);font-family:'Cormorant Garamond',serif">+1.0</div><div style="font-size:10px;color:rgba(255,255,255,.5)">Liderazgo</div></div>
-        <div style="color:rgba(255,255,255,.3);font-size:16px">=</div>
-        <div style="background:rgba(232,132,26,.25);border-radius:8px;padding:10px 16px;text-align:center;border:1px solid rgba(232,132,26,.4)"><div style="font-size:24px;color:var(--w);font-family:'Cormorant Garamond',serif">≈90%</div><div style="font-size:10px;color:rgba(255,255,255,.6)">Meta 2026</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PARADOJA ══ -->
-<div class="panel" id="p-paradoja">
-  <div class="ph" style="background:linear-gradient(135deg,#3A0808,#5A1010)"><h2>La paradoja AJE</h2><p>El hallazgo más importante de la encuesta · 9,266 respuestas</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-r" style="margin-bottom:12px"><div class="quote" style="font-size:13px">"La gente ama AJE a pesar de las condiciones materiales — no gracias a ellas.<br><span style="font-size:11px;font-style:normal;color:rgba(255,150,150,.7)">Si no se atienden las brechas, ese amor tiene fecha de vencimiento.</span>"</div></div>
-    <div class="g3" style="margin-bottom:10px">
-      <div class="stat s-g"><div class="stat-n">93.1%</div><div class="stat-l">Orgullo de trabajar en AJE</div></div>
-      <div class="stat s-g"><div class="stat-n">94.3%</div><div class="stat-l">Compromiso con la organización</div></div>
-      <div class="stat s-g"><div class="stat-n">89.9%</div><div class="stat-l">Lealtad — quiere quedarse</div></div>
-    </div>
-    <div class="g3" style="margin-bottom:14px">
-      <div class="stat s-r"><div class="stat-n">74.5%</div><div class="stat-l">Desarrollo profesional<br><span style="color:rgba(255,120,120,.7)">20 pts menos que el orgullo</span></div></div>
-      <div class="stat s-r"><div class="stat-n">66.7%</div><div class="stat-l">Remuneración vs. mercado<br><span style="color:rgba(255,120,120,.7)">El más bajo de toda la encuesta</span></div></div>
-      <div class="stat s-r"><div class="stat-n">65.6%</div><div class="stat-l">Instalaciones físicas positivo<br><span style="color:rgba(255,120,120,.7)">15.9% negativo — el máximo</span></div></div>
-    </div>
-    <div class="card"><div class="ct">DIMENSIONES — RANKING % POSITIVO</div><div id="dim-bars"></div></div>
-  </div>
-</div>
-
-<!-- ══ CLIMA ══ -->
-<div class="panel" id="p-clima">
-  <div class="ph" style="background:linear-gradient(135deg,#1D4226,#2B5E35)"><h2>Encuesta de Clima & Cultura 2025</h2><p>9,266 respuestas · 10,061 colaboradores · 92.1% participación · Febrero 2026</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="g4" style="margin-bottom:14px">
-      <div class="stat s-g"><div class="stat-n">85.7%</div><div class="stat-l">Índice clima global</div></div>
-      <div class="stat s-g"><div class="stat-n">92.1%</div><div class="stat-l">Tasa participación</div></div>
-      <div class="stat s-o"><div class="stat-n">9.7%</div><div class="stat-l">Segmento neutro</div></div>
-      <div class="stat s-r"><div class="stat-n">4.6%</div><div class="stat-l">Segmento negativo</div></div>
-    </div>
-    <div class="g2">
-      <div class="card"><div class="ct">LO QUE BRILLA</div><div id="top-pos"></div></div>
-      <div class="card"><div class="ct">LO QUE DUELE — % NEGATIVO</div><div id="top-neg"></div></div>
-    </div>
-    <div class="card" style="margin-top:12px"><div class="ct">TODAS LAS DIMENSIONES</div><div id="all-dims"></div></div>
-  </div>
-</div>
-
-<!-- ══ DESAFÍOS ══ -->
-<div class="panel" id="p-desafios">
-  <div class="ph" style="background:linear-gradient(135deg,#5A1010,#7A1010)"><h2>Los 6 desafíos que la encuesta señala</h2><p>Toca cada desafío para ver el detalle</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div id="chal-list"></div>
-    <div id="chal-detail" style="display:none;margin-top:10px" class="card-g"></div>
-  </div>
-</div>
-
-<!-- ══ INSTALACIONES ══ -->
-<div class="panel" id="p-instalaciones">
-  <div class="ph" style="background:linear-gradient(135deg,#5A0808,#7A1010)"><h2>Instalaciones físicas — el dolor más tangible</h2><p>15.9% negativo · 18.4% neutro · 65.6% positivo · Ítem con mayor negatividad de toda la encuesta</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="g2">
-      <div>
-        <div class="card-r" style="margin-bottom:12px"><div style="font-size:11px;color:rgba(255,180,180,.85);font-style:italic;line-height:1.6">"Las instalaciones de la empresa están en buenas condiciones." — La gente no interpreta este ítem. Dice literalmente que su espacio de trabajo no está en condiciones.</div></div>
-        <div class="card"><div class="ct">DISTRIBUCIÓN GLOBAL</div><div id="inst-dist"></div></div>
-        <div class="card" style="margin-top:12px"><div class="ct">PLAN — 3 FASES</div>
-          <div class="row"><div class="dot" style="background:var(--o)"></div><div><div class="row-t">Q2 — Diagnóstico / Sello Audaz</div><div class="row-s">Checklist por instalación · Semáforo rojo/amarillo/verde</div></div></div>
-          <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Q3 — Plan de mejora por país</div><div class="row-s">Despliegue Sello Audaz en línea con mes del valor Audaz</div></div></div>
-          <div class="row"><div class="dot" style="background:var(--blu)"></div><div><div class="row-t">Q4 — Acciones correctivas + comunicar</div><div class="row-s">La visibilidad de la acción importa tanto como la acción</div></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="card"><div class="ct">PAÍSES MÁS AFECTADOS</div><div id="paises-list"></div></div>
-        <div class="card" style="margin-top:12px"><div class="ct">FUNCIONES MÁS AFECTADAS</div><div id="funcs-list"></div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ AJE 2.0 ══ -->
-<div class="panel" id="p-aje20">
-  <div class="ph" style="background:linear-gradient(135deg,#1D3A20,#2B5E35)"><h2>AJE 2.0 — Cultura que acompaña la visión de negocio</h2><p>Un negocio que cambia de categoría necesita una cultura que cambie con él</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="g2" style="margin-bottom:12px">
-      <div class="card"><div class="ct">AJE 1.0 — LO QUE NOS TRAJO AQUÍ</div><div id="aje10"></div></div>
-      <div class="card-g"><div class="ct" style="color:rgba(126,200,122,.8)">AJE 2.0 — A DÓNDE VAMOS</div><div id="aje20"></div></div>
-    </div>
-    <div class="card"><div class="ct">CULTURA × NEGOCIO — LA CONEXIÓN EXPLÍCITA</div><div id="conexion"></div></div>
-  </div>
-</div>
-
-<!-- ══ CUERPO ══ -->
-<div class="panel" id="p-cuerpo">
-  <div class="ph" style="background:linear-gradient(135deg,#2B5E35,#3A7A48)"><h2>El cuerpo AJE — la analogía</h2><p>"Que la sangre llegue a las extremidades" · Toca cada órgano</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-o" style="margin-bottom:14px"><div class="quote">"Que la sangre llegue a las extremidades"</div></div>
-    <div class="organ-g" id="organ-grid"></div>
-    <div id="organ-det" class="card" style="display:none"></div>
-  </div>
-</div>
-
-<!-- ══ PILARES ══ -->
-<div class="panel" id="p-pilares">
-  <div class="ph" style="background:linear-gradient(135deg,#1A2A5A,#1A4A8A)"><h2>Los 6 pilares del negocio</h2><p>Visión estratégica del fundador · 2025–2035</p></div>
-  <div class="pb" style="padding-top:18px"><div id="pilares-list"></div>
-    <div class="card-o" style="margin-top:10px"><div style="font-size:13px;color:rgba(255,255,255,.9);font-style:italic;line-height:1.7;text-align:center">"Cultura no es el sexto pilar — es el sistema circulatorio que hace que los otros cinco tengan sangre."</div></div>
-  </div>
-</div>
-
-<!-- ══ MADUREZ ══ -->
-<div class="panel" id="p-madurez">
-  <div class="ph" style="background:linear-gradient(135deg,#2A1A5A,#3A2A7A)"><h2>Modelo de madurez cultural</h2><p>El salto de Nivel 2 a 3 no requiere más documentación — requiere ejecución</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div style="display:flex;gap:8px;margin-bottom:14px" id="mad-strip"></div>
-    <div class="g2">
-      <div class="card"><div class="ct">HOY — NIVEL 2: DECLARADA</div><div style="font-size:12px;color:rgba(255,255,255,.72);line-height:1.8">✅ Valores documentados<br>✅ Clima medido (9,266 respuestas)<br>✅ Book de comportamientos (23 Abr)<br>✅ Metodología activa<br><span style="color:rgba(255,160,60,.8)">❌ Sin Comité formal · ❌ Sin despliegue masivo</span></div></div>
-      <div class="card-g"><div class="ct" style="color:rgba(126,200,122,.8)">META 2026 — NIVEL 3: GESTIONADA</div><div style="font-size:12px;color:rgba(255,255,255,.72);line-height:1.8">→ Comité Global de Cultura activo<br>→ Book desplegado 100% equipos<br>→ EX como journey estructurado<br>→ Plataforma cultural digital (a definir)<br><span style="color:rgba(126,200,122,.9)">→ Clima ≥80% en todos los países</span></div></div>
-    </div>
-    <div class="card" style="margin-top:12px"><div class="ct">HOJA DE RUTA 2026–2028</div><div id="mad-roadmap"></div></div>
-  </div>
-</div>
-
-<!-- ══ FOCOS ══ -->
-<div class="panel" id="p-focos">
-  <div class="ph" style="background:linear-gradient(135deg,#3A2800,#5A4000)"><h2>Los 7 focos del Plan de Cultura 2026</h2><p>Cada foco fundado en datos reales de la encuesta</p></div>
-  <div class="pb" style="padding-top:18px"><div id="focos-list"></div></div>
-</div>
-
-<!-- ══ INICIATIVAS TH ══ -->
-<div class="panel" id="p-iniciativas">
-  <div class="ph" style="background:linear-gradient(135deg,#2A1A5A,#534AB7)"><h2>9 pilares TH 2026 — Roadmap completo</h2><p>Del documento de revisión Q2 · 47 slides · Prioridades Estratégicas TH · Enero–Mayo 2026</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-o" style="margin-bottom:12px">
-      <div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.6"><strong>Q1 completado:</strong> Cierre análisis Clima 2025 · Cierre CRECER 2025 · Lanzamiento Rumbo a la Cima · Reconocimiento 8M · Lanzamiento Trainee 2026<br><strong>Q2 on going:</strong> TriviAJE · Compendio · Embajadores · Innovación 2026 · Aniversario · Pulsos FFVV · Voces de Cultura</div>
-    </div>
-    <div id="init-list"></div>
-  </div>
-</div>
-
-<!-- ══ ROADMAP ══ -->
-<div class="panel" id="p-roadmap">
-  <div class="ph" style="background:linear-gradient(135deg,var(--o),#C06010)"><h2 style="color:white">Roadmap Q2–Q4 2026</h2><p style="color:rgba(255,255,255,.7)">Cada acción justificada con dato real de encuesta</p></div>
-  <div class="pb" style="padding-top:18px"><div id="roadmap-qs"></div></div>
-</div>
-
-<!-- ══ ECUACIÓN ══ -->
-<div class="panel" id="p-ecuacion">
-  <div class="ph" style="background:linear-gradient(135deg,#1D4226,#2B5E35)"><h2>La ecuación para llegar al 90%</h2><p>Sin esperar compensación ni infraestructura — 3 palancas que nos llevan del 85.7% al 90.2%</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div id="eq-steps" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
-    <div class="card-o"><div style="font-size:12px;color:rgba(255,255,255,.88);font-style:italic;text-align:center;line-height:1.6">"Compensación e instalaciones son deudas que gestionar — pero no son el camino al 90%. El camino es reconocimiento, desarrollo y liderazgo coherente."</div></div>
-    <div class="g3" style="margin-top:12px">
-      <div class="stat s-d"><div style="font-size:9px;color:rgba(255,255,255,.35);margin-bottom:4px;letter-spacing:2px">NEUTROS HOY</div><div class="stat-n" style="font-size:24px">9.7%</div><div class="bar-bg"><div class="bar-f" style="width:9.7%;background:var(--o)"></div></div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:4px">Convertir 50% → +1.5 pts índice</div></div>
-      <div class="stat s-d"><div style="font-size:9px;color:rgba(255,255,255,.35);margin-bottom:4px;letter-spacing:2px">DESARROLLO PROF.</div><div class="stat-n" style="font-size:24px">74.5%</div><div class="bar-bg"><div class="bar-f" style="width:74.5%;background:var(--gll)"></div></div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:4px">Meta 80% → +1.5 pts índice</div></div>
-      <div class="stat s-d"><div style="font-size:9px;color:rgba(255,255,255,.35);margin-bottom:4px;letter-spacing:2px">RECONOCIMIENTO</div><div class="stat-n" style="font-size:24px">84.6%</div><div class="bar-bg"><div class="bar-f" style="width:84.6%;background:var(--gl)"></div></div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:4px">Meta 89% → +1 pt índice</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ EMBAJADORES ══ -->
-<div class="panel" id="p-embajadores">
-  <div class="ph" style="background:linear-gradient(135deg,#2A1A5A,#3A2A7A)"><h2>Programa de Embajadores del ADN AJE</h2><p>El ADN vive en personas — no en documentos</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-o" style="margin-bottom:12px"><div class="quote" style="font-size:13px">"Un embajador del ADN no es el más antiguo ni el de mejor desempeño técnico. Es quien más vive los valores — y lo hace visible para otros."</div></div>
-    <div class="g2" style="margin-bottom:12px">
-      <div class="card"><div class="ct">¿QUIÉNES SON?</div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Nominación de pares + validación del líder</div></div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">No son cargos — reconocimientos rotatorios (6–12 meses)</div></div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Piloto Q2: 30–50 personas · 3–4 países</div></div>
-      </div>
-      <div class="card"><div class="ct">¿QUÉ HACEN?</div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Facilitan cascada del book en sus equipos</div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Reportan señales culturales al Comité</div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Co-crean rituales de reconocimiento</div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:12px;color:rgba(255,255,255,.75)">Primeros en adoptar la plataforma cultural digital (a definir)</div></div>
-      </div>
-    </div>
-    <div class="card"><div class="ct">ESTRUCTURA — 4 PASOS</div><div id="emb-steps"></div></div>
-    <div class="card" style="margin-top:12px"><div class="ct">COMPROMISO VISIBLE DE LA FAMILIA — 3 GESTOS</div>
-      <div class="row"><div class="dot" style="background:var(--ol)"></div><div><div class="row-t">Carta de la familia a +10,000 colaboradores</div><div class="row-s">Voz propia de la familia fundadora · Conecta ADN con AJE 2.0 · Canal por definir</div></div></div>
-      <div class="row"><div class="dot" style="background:var(--ol)"></div><div><div class="row-t">Primer video inaugural de la familia — plataforma por definir</div><div class="row-s">2–3 min · Sin producción excesiva · En la plataforma que se elija</div></div></div>
-      <div class="row"><div class="dot" style="background:var(--ol)"></div><div><div class="row-t">Entrega de primeros Premios ADN AJE en Town Hall global</div><div class="row-s">No el CEO — la familia. Ese gesto vale más que cualquier política.</div></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ KPIs ADN ══ -->
-<div class="panel" id="p-kpis_adn">
-  <div class="ph" style="background:linear-gradient(135deg,#1A3A1A,#2B5E35)"><h2>KPIs del ADN — sistema de medición</h2><p>5 valores · 15 comportamientos observables · Score trimestral 1–4</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="g2" style="margin-bottom:12px">
-      <div class="card"><div class="ct">CÓMO SE CALCULA</div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div><div class="row-t">40% — Evaluación de pares</div><div class="row-s">3 personas · Anónimo · Trimestral</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div><div class="row-t">40% — Evaluación del líder</div><div class="row-s">Con evidencia específica — no opinión</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">20% — Autoevaluación</div><div class="row-s">Reflexión con ejemplos concretos</div></div></div>
-      </div>
-      <div class="card"><div class="ct">ESCALA 1–4</div>
-        <div class="row"><div style="width:22px;height:22px;background:#534AB7;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--w);font-weight:700;flex-shrink:0">1</div><div><div class="row-t">No observado</div><div class="row-s">Sin evidencia este trimestre</div></div></div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--o);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--w);font-weight:700;flex-shrink:0">2</div><div><div class="row-t">En desarrollo</div><div class="row-s">Intentos — no consistente</div></div></div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--gll);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--w);font-weight:700;flex-shrink:0">3</div><div><div class="row-t">Consistente</div><div class="row-s">Regular · El equipo lo reconoce</div></div></div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--ol);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--g);font-weight:700;flex-shrink:0">4</div><div><div class="row-t">Referente</div><div class="row-s">Otros lo citan · Contagia el comportamiento</div></div></div>
-      </div>
-    </div>
-    <div class="card"><div class="ct">KPIs POR VALOR — COMPORTAMIENTOS OBSERVABLES</div><div id="kv-list"></div></div>
-  </div>
-</div>
-
-<!-- ══ BENEFICIOS ══ -->
-<div class="panel" id="p-beneficios">
-  <div class="ph" style="background:linear-gradient(135deg,#3A2800,#5A4000)"><h2>Beneficios & niveles ADN</h2><p>Sin depender del organigrama · 4 niveles · Más allá del ascenso</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-o" style="margin-bottom:12px"><div style="font-size:12px;color:rgba(255,255,255,.9);font-style:italic;text-align:center">"La pregunta no es '¿te ascendemos?'. La pregunta es '¿qué ganas viviendo el ADN?' — y la respuesta tiene que ser tan buena que valga la pena."</div></div>
-    <div class="lvl-strip" id="lvl-strip"></div>
-    <div id="lvl-det" class="card"></div>
-    <div class="g3" style="margin-top:12px">
-      <div class="card"><div class="ct">⏰ TIEMPO & AUTONOMÍA</div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Días de proyecto libre (1–3/trimestre)</div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Horario flexible 1 semana/trimestre</div></div>
-        <div class="row"><div class="dot" style="background:var(--o)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Viernes salida temprana (1×mes)</div></div>
-      </div>
-      <div class="card"><div class="ct">🌱 DESARROLLO & VISIBILIDAD</div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Mentoría líder regional (3 sesiones)</div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Proyectos cross-función — prioridad</div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Representar AJE eventos externos</div></div>
-      </div>
-      <div class="card"><div class="ct">💡 INFLUENCIA & SÍMBOLO</div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Voz en Comité de Cultura</div></div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Carta firmada CEO/COO</div></div>
-        <div class="row"><div class="dot" style="background:#7B6FD4"></div><div style="font-size:11px;color:rgba(255,255,255,.72)">Historia campaña "Así somos AJE"</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ KPIs TH ══ -->
-<div class="panel" id="p-kpis_th">
-  <div class="ph" style="background:linear-gradient(135deg,#3A0808,#5A1010)"><h2>KPIs TH — 2025 resultados vs 2026 propuesta</h2><p>La brecha central: los objetivos no miden la cultura · Datos reales del CRECER</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-r" style="margin-bottom:12px"><div style="font-size:12px;color:rgba(255,180,180,.9);text-align:center;font-style:italic">"Los KPIs de TH miden bien el negocio — pero casi no miden la cultura que construye ese negocio."</div></div>
-    <div class="g3" style="margin-bottom:12px">
-      <div class="stat s-g"><div class="stat-n" style="font-size:22px">6</div><div class="stat-l">KPIs bien alineados</div></div>
-      <div class="stat s-o"><div class="stat-n" style="font-size:22px">4</div><div class="stat-l">KPIs que miden lo correcto, mal</div></div>
-      <div class="stat s-r"><div class="stat-n" style="font-size:22px">7</div><div class="stat-l">KPIs críticos ausentes en 2026</div></div>
-    </div>
-    <div class="g2">
-      <div class="card"><div class="ct">RESULTADOS 2025 — GERENTE GLOBAL TH</div>
-        <div class="krow kh" style="grid-template-columns:2fr 1fr 1fr 0.8fr"><div>KPI</div><div>Meta</div><div>Resultado</div><div>Cumpl.</div></div>
-        <div id="k25"></div>
-      </div>
-      <div class="card"><div class="ct">PROPUESTA 2026 — EN REVISIÓN</div>
-        <div class="krow kh" style="grid-template-columns:2fr 0.8fr 1fr 0.8fr"><div>KPI</div><div>Peso</div><div>Meta</div><div>Estado</div></div>
-        <div id="k26"></div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:12px;border-color:rgba(232,132,26,.3)">
-      <div class="ct" style="color:rgba(232,132,26,.8)">LOS 5 KPIs QUE FALTAN EN 2026</div>
-      <div id="k-falta"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ CONSEJO ══ -->
-<div class="panel" id="p-consejo">
-  <div class="ph" style="background:linear-gradient(135deg,var(--g),var(--gl))"><h2>El rol del Consejo de Familia</h2><p>Comité ADN, Cultura, Ética & Resolución de Conflictos · Protocolo Familiar Cláusula 7.8(c)</p></div>
-  <div class="pb" style="padding-top:18px">
-    <div class="card-o" style="margin-bottom:12px"><div class="quote">"Empezamos siendo familia. Hoy somos +10,000.<br>El ADN no se escala solo — se cuida."</div></div>
-    <div class="g2" style="margin-bottom:12px">
-      <div class="card"><div class="ct">5 OBJETIVOS DEL COMITÉ — PROTOCOLO FAMILIAR</div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Transmitir el ADN a las siguientes generaciones</div><div class="row-s">→ Book desplegado · Embajadores · Score ADN</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Ser guías desde la humildad</div><div class="row-s">→ Frase de herencia · Analogía del cuerpo AJE</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Mantener sinergia Familia / Empresa</div><div class="row-s">→ Comité de Cultura como puente formal</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Asegurar gobierno ético</div><div class="row-s">→ Score ADN · Comportamientos medibles</div></div></div>
-        <div class="row"><div class="dot" style="background:var(--gll)"></div><div><div class="row-t">Mediación y resolución de conflictos</div><div class="row-s">→ Datos de clima → diagnóstico → plan de acción</div></div></div>
-      </div>
-      <div class="card"><div class="ct">LO QUE EL CONSEJO PUEDE HACER HOY</div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--o);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--w);font-weight:700;flex-shrink:0">1</div><div><div class="row-t">Revisar y avalar la alineación TH × AJE 2.0</div><div class="row-s">No aprobar KPIs — dar mandato de que cultura sea medible</div></div></div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--gll);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--w);font-weight:700;flex-shrink:0">2</div><div><div class="row-t">Avalar el programa de Embajadores del ADN</div><div class="row-s">Piloto Q2 · 30–50 personas · 3–4 países</div></div></div>
-        <div class="row"><div style="width:22px;height:22px;background:var(--blu);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--w);font-weight:700;flex-shrink:0">3</div><div><div class="row-t">La familia: primer gesto visible del compromiso</div><div class="row-s">Carta · Video inaugural · Town Hall global</div></div></div>
-      </div>
-    </div>
-    <div class="card-g"><div style="font-size:13px;color:rgba(255,255,255,.9);font-style:italic;text-align:center;line-height:1.7">"El ADN no se escala solo — se cuida.<br>Y ese cuidado empieza aquí, con la decisión de este Consejo hoy."</div></div>
-  </div>
-</div>
-
-</main>
-</div>
-
-<script>
-// NAV
-function go(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
-  const p=document.getElementById('p-'+id); if(p)p.classList.add('on');
-  const n=document.getElementById('ni-'+id); if(n)n.classList.add('on');
-}
-
-// ─── HOME ESTADO ─────────────────────────────────────────────
-[
-  {t:'Book ADN AJE desplegado',s:'✅ Listo — 23 Abr 2026',c:'var(--gll)'},
-  {t:'Comité Global de Cultura',s:'⚠️ Pendiente constitución Q2',c:'var(--o)'},
-  {t:'KPIs cultura en CRECER',s:'❌ No incorporados aún',c:'var(--red)'},
-  {t:'Programa Reconocimiento',s:'⚠️ Por lanzar Q2 2026',c:'var(--o)'},
-  {t:'Piloto Score ADN / Embajadores',s:'⚠️ Por arrancar Q2',c:'var(--o)'},
-  {t:'Plataforma cultural digital',s:'💡 Sugerencia estratégica — decisión pendiente',c:'var(--blu)'},
-].forEach(e=>{
-  document.getElementById('home-estado').innerHTML+=`<div class="row"><div class="dot" style="background:${e.c}"></div><div><div class="row-t">${e.t}</div><div class="row-s">${e.s}</div></div></div>`;
-});
-
-// ─── DIMENSIONES ─────────────────────────────────────────────
-const dims=[
-  {d:'Compromiso',v:94.3,c:'var(--gll)'},{d:'Cultura & ADN',v:87.7,c:'var(--gll)'},
-  {d:'Procesos',v:88.0,c:'var(--gll)'},{d:'Alineación estratégica',v:86.9,c:'var(--gll)'},
-  {d:'Teamwork',v:84.9,c:'var(--gll)'},{d:'Toma de decisiones',v:81.5,c:'var(--o)'},
-  {d:'Liderazgo',v:80.5,c:'var(--o)'},{d:'Motivación',v:79.1,c:'var(--o)'},
-  {d:'Bienestar',v:76.7,c:'var(--o)'},{d:'Desarrollo profesional',v:74.5,c:'var(--red)'},
-  {d:'Compensación',v:73.6,c:'var(--red)'},
-];
-['dim-bars','all-dims'].forEach(id=>{
-  const el=document.getElementById(id); if(!el)return;
-  dims.forEach(d=>{
-    el.innerHTML+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="width:148px;font-size:11px;color:rgba(255,255,255,.62);flex-shrink:0">${d.d}</div><div style="flex:1"><div class="bar-bg"><div class="bar-f" style="width:${d.v}%;background:${d.c}"></div></div></div><div style="font-size:12px;color:${d.c};min-width:36px;text-align:right;font-weight:500">${d.v}%</div></div>`;
-  });
-});
-
-// ─── TOP POS / NEG ────────────────────────────────────────────
-const tpos=[{k:'Compromiso org.',v:94.3},{k:'Orgullo de trabajar en AJE',v:93.1},{k:'Respeto en el equipo',v:91.3},{k:'Participación en soluciones',v:91.2},{k:'Lealtad a AJE',v:89.9},{k:'Colaboración entre áreas',v:89.5}];
-const tneg=[{k:'Instalaciones físicas',v:15.9},{k:'Remuneración vs. mercado',v:15.6},{k:'Herramientas de trabajo',v:10.3},{k:'Crecimiento profesional',v:10.1},{k:'Coherencia del líder',v:9.6},{k:'Balance vida-trabajo',v:9.4}];
-tpos.forEach(i=>document.getElementById('top-pos').innerHTML+=`<div class="row"><div class="dot" style="background:var(--gll)"></div><div style="flex:1;font-size:12px;color:rgba(255,255,255,.8)">${i.k}</div><div style="font-size:13px;color:var(--ol);font-weight:500">${i.v}%</div></div>`);
-tneg.forEach(i=>document.getElementById('top-neg').innerHTML+=`<div class="row"><div class="dot" style="background:var(--red)"></div><div style="flex:1;font-size:12px;color:rgba(255,255,255,.8)">${i.k}</div><div style="font-size:13px;color:#FF8080;font-weight:500">${i.v}% neg</div></div>`);
-
-// ─── DESAFÍOS ────────────────────────────────────────────────
-const chs=[
-  {t:'Compensación e instalaciones',d:'Instalaciones: 15.9% neg · Remuneración: 15.6% neg',det:'Los dos ítems con mayor negatividad. 1 de cada 6 personas siente que su salario no es competitivo. Las instalaciones son el dolor más físico y tangible. La paradoja: la gente ama AJE a pesar de esto, no gracias a esto.',u:'CRÍTICO',c:'var(--red)'},
-  {t:'Desarrollo profesional',d:'Crecimiento en AJE: 10.1% neg · Formación: 10.1% neg',det:'72.3% cree que puede crecer — el número más bajo de Satisfacción. Es el principal predictor de rotación voluntaria. Sin rutas visibles, los mejores buscan otro lugar para crecer.',u:'CRÍTICO',c:'var(--red)'},
-  {t:'Liderazgo: coherencia y balance',d:'Consistencia: 9.6% neg · Inspira: 9.2% neg · Balance: 9.4% neg',det:'El líder en AJE inspira más de lo que equilibra o cumple lo que promete. Los 15 líderes entrevistados lo confirmaron: "priorizamos resultados sobre conductas." La encuesta lo valida.',u:'URGENTE',c:'var(--o)'},
-  {t:'Reconocimiento insuficiente',d:'Reconoce logros: 5.2% neg · 10.2% neutro · Integración: 9.3% neg',det:'El ítem más débil del valor Hermandad. Alta proporción de neutros significa que la gente no está mal — simplemente no recibe reconocimiento frecuente. Es la palanca más barata y de mayor impacto.',u:'URGENTE',c:'var(--o)'},
-  {t:'Decisiones lentas y sin voz',d:'Decisiones a tiempo: 7.8% neg · 16.9% neutro (el más alto)',det:'1 de cada 6 está en neutro sobre si tiene voz en las decisiones. Confirma lo que dijeron los 15 líderes: "demora en decisiones que involucran personas". El mayor neutro individual de toda la encuesta.',u:'URGENTE',c:'var(--o)'},
-  {t:'Motivación extrínseca baja',d:'La org. me motiva a dar más: 7.2% neg · 13.7% neutro',det:'La gente está comprometida (94.3%) pero la organización no está activamente motivando. Gran gap entre sentir orgullo y recibir motivación activa. El reconocimiento es la palanca directa.',u:'MEJORAR',c:'#B09010'},
-];
-let openCh=null;
-const clist=document.getElementById('chal-list');
-chs.forEach((c,i)=>{
-  const d=document.createElement('div');
-  d.className='challenge';
-  d.style.borderColor=c.c;
-  d.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;color:var(--w);font-weight:500;flex:1">${c.t}</div><span style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:99px;background:${c.c}33;color:${c.c};border:0.5px solid ${c.c}66">${c.u}</span></div><div style="font-size:11px;color:${c.c};margin-top:4px">${c.d}</div>`;
-  d.onclick=()=>{
-    const det=document.getElementById('chal-detail');
-    if(openCh===i){det.style.display='none';openCh=null;return;}
-    openCh=i; det.style.display='block';
-    det.innerHTML=`<div style="font-size:13px;color:var(--ol);font-weight:500;margin-bottom:8px">${c.t}</div><div style="font-size:12px;color:rgba(255,255,255,.85);line-height:1.7">${c.det}</div>`;
-  };
-  clist.appendChild(d);
-});
-
-// ─── INSTALACIONES ────────────────────────────────────────────
-[{l:'Positivo',v:65.6,c:'var(--gll)'},{l:'Neutro',v:18.4,c:'var(--o)'},{l:'Negativo',v:15.9,c:'var(--red)'},{l:'Media negativo encuesta',v:5.8,c:'rgba(255,255,255,.3)'}].forEach(b=>{
-  document.getElementById('inst-dist').innerHTML+=`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:rgba(255,255,255,.7)">${b.l}</span><strong style="color:${b.c}">${b.v}%</strong></div><div class="bar-bg"><div class="bar-f" style="width:${b.v}%;background:${b.c}"></div></div></div>`;
-});
-[{p:'Costa Rica',v:36.6,n:'Cadena suministro: 58.9%'},{p:'México',v:25.1,n:'Calidad hasta 65% neg'},{p:'Guatemala',v:23.0,n:'Manufactura 49%'},{p:'Honduras',v:20.8,n:'Manufactura/Cadena 40–50%'},{p:'Colombia',v:19.1,n:'Manufactura hasta 77%'},{p:'Ecuador',v:7.4,n:'✓ Referencia positiva Latam'},{p:'Tailandia',v:4.4,n:'✓ Instalaciones OK'}].forEach(p=>{
-  document.getElementById('paises-list').innerHTML+=`<div class="row"><div class="dot" style="background:${p.v>20?'var(--red)':p.v>10?'var(--o)':'var(--gll)'}"></div><div style="flex:1;font-size:12px;color:rgba(255,255,255,.8)">${p.p}</div><div style="font-size:12px;color:${p.v>20?'#FF8080':p.v>10?'var(--ol)':'var(--gll)'};font-weight:500">${p.v}%</div></div><div style="font-size:10px;color:rgba(255,255,255,.3);padding-left:16px;margin-bottom:4px">${p.n}</div>`;
-});
-[{f:'Calidad / QHSE',v:'64% prom.',c:'var(--red)'},{f:'Manufactura / Producción',v:'35–75%',c:'var(--red)'},{f:'Mantenimiento',v:'44–62%',c:'#FF8040'},{f:'Cadena de Suministro',v:'25–59%',c:'var(--o)'},{f:'Ventas / Comercial',v:'3–22%',c:'var(--gll)'}].forEach(f=>{
-  document.getElementById('funcs-list').innerHTML+=`<div class="row"><div class="dot" style="background:${f.c}"></div><div style="flex:1;font-size:12px;color:rgba(255,255,255,.8)">${f.f}</div><div style="font-size:11px;color:${f.c}">${f.v} neg</div></div>`;
-});
-
-// ─── AJE 1.0 / 2.0 ────────────────────────────────────────────
-['Precio accesible como ventaja','Velocidad de expansión (+90 países)','Bajo costo estructural (LOW COST)','Emprendimiento y audacia familiar','Cultura implícita no gestionada'].forEach(a=>document.getElementById('aje10').innerHTML+=`<div class="row"><div class="dot" style="background:rgba(255,255,255,.25)"></div><div style="font-size:12px;color:rgba(255,255,255,.6)">${a}</div></div>`);
-['Portafolio saludable como diferenciador','Innovación de categorías, no solo SKUs','Marca preferida, no solo accesible','Talento que elige AJE por propósito','Cultura ADN gestionada y medible'].forEach(a=>document.getElementById('aje20').innerHTML+=`<div class="row"><div class="dot" style="background:var(--gll)"></div><div style="font-size:12px;color:rgba(255,255,255,.85)">${a}</div></div>`);
-[{neg:'Portafolio saludable',cult:'Cultura de bienestar desde adentro',i:'🥗',c:'var(--gll)'},{neg:'Células del Futuro',cult:'Excelencia operativa con autonomía',i:'🔬',c:'var(--o)'},{neg:'Valor de marcas',cult:'Orgullo de marca que empieza dentro',i:'🏆',c:'#B05A0A'},{neg:'Innovación de categorías',cult:'Seguridad psicológica para experimentar',i:'💡',c:'#534AB7'},{neg:'Cadena de suministro predictiva',cult:'Colaboración cross-funcional real',i:'🔗',c:'var(--blu)'}].forEach(c=>{
-  document.getElementById('conexion').innerHTML+=`<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,.05)"><span style="font-size:16px">${c.i}</span><div style="flex:1"><div style="font-size:11px;color:${c.c};font-weight:500">Negocio: ${c.neg}</div><div style="font-size:10px;color:rgba(255,255,255,.52)">→ Cultura necesaria: ${c.cult}</div></div></div>`;
-});
-
-// ─── CUERPO AJE ────────────────────────────────────────────
-const organs=[
-  {i:'🧠',t:'Cerebro',s:'Liderazgo & Visión',bg:'var(--gl)',det:'Define hacia dónde va el cuerpo AJE. Sin claridad en la cabeza, los músculos se mueven sin dirección. Liderazgo: 80.5% · Coherencia: 77.7%'},
-  {i:'❤️',t:'Corazón',s:'Cultura & ADN',bg:'var(--red)',det:'El órgano que bombea. Si no late con fuerza, la sangre no llega. El Comité de Cultura es el marcapasos. Cultura: 87.7% positivo.'},
-  {i:'🫁',t:'Pulmones',s:'Aprendizaje & Desarrollo',bg:'var(--gll)',det:'Oxigenan la sangre. Sin desarrollo continuo, los músculos se cansan. Desarrollo: 74.5% · Crecimiento: 72.3%.'},
-  {i:'💪',t:'Músculo',s:'Fuerza de Venta & Ops',bg:'var(--o)',det:'Los que ejecutan. Un músculo sin cultura (sangre) y sin desarrollo (oxígeno) se atrofia. Teamwork: 84.9%.'},
-  {i:'⚙️',t:'Órganos',s:'TH · Finanzas · Procesos',bg:'#1A4A2A',det:'Soporte vital silencioso. Procesos: 88%. Pero decisiones (75.3%) son la brecha: el mayor neutro individual de la encuesta.'},
-  {i:'🔬',t:'Células',s:'CDs del Futuro',bg:'#B05A0A',det:'La unidad mínima de resultado. Bien oxigenada produce exponencialmente más. Estructura + cultura + autonomía = célula del futuro.'},
-];
-const og=document.getElementById('organ-grid');
-organs.forEach(o=>{
-  const d=document.createElement('div');
-  d.className='organ';
-  d.style.background=o.bg+'22';
-  d.innerHTML=`<div style="font-size:22px;margin-bottom:7px">${o.i}</div><div style="font-size:12px;color:var(--w);font-weight:500;margin-bottom:2px">${o.t}</div><div style="font-size:10px;color:rgba(255,255,255,.4)">${o.s}</div>`;
-  d.onclick=()=>{
-    document.querySelectorAll('.organ').forEach(e=>e.classList.remove('sel')); d.classList.add('sel');
-    const det=document.getElementById('organ-det');
-    det.style.display='block'; det.style.borderColor=o.bg;
-    det.innerHTML=`<div style="font-size:12px;color:var(--ol);font-weight:500;margin-bottom:7px">${o.i} ${o.t} — ${o.s}</div><div style="font-size:12px;color:rgba(255,255,255,.82);line-height:1.7">${o.det}</div>`;
-  };
-  og.appendChild(d);
-});
-
-// ─── PILARES ────────────────────────────────────────────────
-[
-  {n:'1',t:'Valor de marcas',d:'De precio a preferencia — la transición más importante',h:'7–10 años',c:'#B05A0A'},
-  {n:'2',t:'Células del Futuro',d:'CDs como ecosistemas: data, micro-fulfillment, células inteligentes',h:'5–7 años',c:'var(--o)'},
-  {n:'3',t:'Calidad',d:'Como ventaja competitiva sostenible — no solo control de producto',h:'3–5 años',c:'var(--gll)'},
-  {n:'4',t:'Cadena de Suministro',d:'De reactiva a predictiva e inteligente',h:'5–8 años',c:'var(--blu)'},
-  {n:'5',t:'Talento',d:'Desarrollo, retención, AJE Academy, sucesión',h:'3–5 años',c:'#534AB7'},
-  {n:'6',t:'Cultura & ADN',d:'El corazón que bombea a todos los demás — hoy y en 2035',h:'10 años · nunca termina',c:'var(--red)'},
-].forEach(p=>{
-  document.getElementById('pilares-list').innerHTML+=`<div class="pilar" style="background:${p.c}15;border:0.5px solid ${p.c}44"><div class="pilar-h" style="background:${p.c}22"><div class="pilar-n" style="background:${p.c}">${p.n}</div><div class="pilar-t">${p.t}</div><div style="font-size:10px;color:${p.c};font-weight:600">${p.h}</div></div><div class="pilar-b"><div style="font-size:12px;color:rgba(255,255,255,.68);line-height:1.6">${p.d}</div></div></div>`;
-});
-
-// ─── MADUREZ ────────────────────────────────────────────────
-[{n:'1',t:'Implícita',c:'rgba(255,255,255,.12)'},{n:'2',t:'Declarada HOY',c:'#B07010'},{n:'3',t:'Gestionada META',c:'var(--gll)'},{n:'4',t:'Diferenciadora 2027',c:'var(--gl)'},{n:'5',t:'Icónica 2028+',c:'var(--o)'}].forEach(l=>{
-  document.getElementById('mad-strip').innerHTML+=`<div style="flex:1;border-radius:8px;background:${l.c}33;border:0.5px solid ${l.c}88;padding:11px 8px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:${l.c}">${l.n}</div><div style="font-size:11px;color:var(--w);font-weight:500;margin:3px 0">${l.t}</div></div>`;
-});
-[{y:'2026',t:'Nivel 3 — Gestionada',m:'≥80% verde en todos los países',b:'Comité · Book 100% · Plataforma digital (a decidir)'},{y:'2027',t:'Nivel 4 — Diferenciadora',m:'≥88% global',b:'Score ADN integrado · Rankings Latam'},{y:'2028',t:'Nivel 5 — Icónica',m:'≥90% global',b:'Referente cultural · Marca empleadora líder'}].forEach(r=>{
-  document.getElementById('mad-roadmap').innerHTML+=`<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid rgba(255,255,255,.06)"><div style="width:46px;font-size:14px;color:var(--ol);font-weight:600;font-family:'Cormorant Garamond',serif;flex-shrink:0">${r.y}</div><div><div style="font-size:13px;color:var(--w);font-weight:500">${r.t} · Meta: ${r.m}</div><div style="font-size:11px;color:rgba(255,255,255,.42);margin-top:3px">${r.b}</div></div></div>`;
-});
-
-// ─── 7 FOCOS ────────────────────────────────────────────────
-[
-  {n:'1',t:'Comité Global de Cultura',q:'Q2',d:'Sin gobernanza, las iniciativas compiten con urgencias del negocio — y siempre pierden.',ac:['9–11 personas: CEO/COO presidencia','Sesiones bimensuales + extraordinarias','Primer mandato: cascada del book'],c:'var(--o)'},
-  {n:'2',t:'Despliegue del Book ADN',q:'Q2–Q3',d:'Book lanzado el 23/4. Necesita cascada medible con KPI en los objetivos TH.',ac:['Fase 1: Workshops con líderes (1–2 meses)','Fase 2: Cascada equipos — 100% en 90 días','Fase 3: Integrar en STAR, performance, onboarding'],c:'var(--gll)'},
-  {n:'3',t:'Employee Experience Journey',q:'Q2–Q3',d:'Clima mide el resultado, no el proceso. Los 8 momentos críticos del journey no están mapeados.',ac:['Mapear 8 momentos: Atracción → Salida','Priorizar: Onboarding, Desarrollo, Reconocimiento','Diseñar experiencia WOW en cada momento'],c:'var(--blu)'},
-  {n:'4',t:'Reconocimiento — Palanca #1',q:'Q2',d:'Reconocimiento 84.6% con 10.2% neutro — la mayor oportunidad inmediata. Menor costo, mayor ROI.',ac:['Peer-to-peer digital vinculado al ADN — plataforma por definir','Ritual semanal del líder (2 min · viernes)','Premios ADN AJE trimestrales/anuales'],c:'var(--o)'},
-  {n:'5',t:'Desarrollo Profesional',q:'Q2–Q3',d:'72.3% — el número más bajo. Predictor #1 de rotación voluntaria en organizaciones en crecimiento.',ac:['Rutas de carrera visibles en plataforma digital (por definir)','Conversaciones estructuradas de desarrollo','AJE Academy: Comercial · Cadena · A&F · Transversales'],c:'var(--gll)'},
-  {n:'6',t:'Liderazgo Coherente',q:'Q2',d:'Consistencia: 77.7% (9.6% neg). Confirmado por los 15 líderes: "priorizamos resultados sobre conductas."',ac:['Workshop book con top líderes Q2','360° con preguntas de valores Q3','Ritual mensual de cultura liderado por directivos'],c:'var(--red)'},
-  {n:'7',t:'Instalaciones & Compensación',q:'Q2–Q4',d:'15.9% neg instalaciones · 15.6% neg remuneración — los dos ítems más dolorosos. Plan local por país.',ac:['Q2: Diagnóstico / Sello Audaz por instalación','Q3: Plan de mejora costo/impacto al Comité','Q4: Ejecutar + comunicar activamente'],c:'#B07010'},
-].forEach(f=>{
-  document.getElementById('focos-list').innerHTML+=`<div style="background:rgba(255,255,255,.025);border-radius:9px;overflow:hidden;margin-bottom:8px;border-left:4px solid ${f.c}"><div style="padding:11px 14px"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><div style="width:22px;height:22px;background:${f.c};border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--w);font-weight:700">${f.n}</div><div style="font-size:13px;color:var(--w);font-weight:500;flex:1">${f.t}</div><span style="font-size:9px;background:${f.c}33;color:${f.c};padding:2px 8px;border-radius:99px;font-weight:600">${f.q}</span></div><div style="font-size:11px;color:rgba(255,255,255,.48);margin-bottom:8px;font-style:italic">${f.d}</div><div style="display:flex;flex-direction:column;gap:3px">${f.ac.map(a=>`<div style="font-size:11px;color:rgba(255,255,255,.68);display:flex;gap:6px"><span style="color:${f.c};flex-shrink:0">→</span>${a}</div>`).join('')}</div></div></div>`;
-});
-
-// ─── 9 PILARES TH ────────────────────────────────────────────
-[
-  {n:'1',t:'Cultura y ADN',c:'var(--o)',items:['✓ Compendio Cultura AJE — lanzado 23 Abr 2026','⚡ Comité de Cultura Global + países — Q2','Voces de Cultura: Videos fundadores · Anécdotas','TriviAJE — Quién Sabe Más de AJE','Embajadores de Cultura · Semana de Cultura','Rumbo a la Cima — documental historia AJE']},
-  {n:'2',t:'Liderazgo',c:'var(--red)',items:['Entrenamiento Liderazgo: Habilidades blandas (General + Middle Mgmt)','Entrenamiento TOP 100 líderes seniors','Programa Off Boarding — gestión de salidas','360° de liderazgo vinculado a valores ADN']},
-  {n:'3',t:'Clima y Experiencia al Colaborador',c:'var(--blu)',items:['Pulsos trimestrales (FFVV + Reparto obligatorio)','Clima Analítica con IA','EX: ¿Qué medimos en cada etapa del colaborador?','Experiencia WOW en momentos de la verdad']},
-  {n:'4',t:'Desarrollo',c:'var(--gll)',items:['CRECER+ con nuevos formularios + powered by AI','Trainee Manufactura y Operaciones (foco Caral)','Academia AJE: Comercial · Cadena · A&F · Transversales','Rotación Talento Clave y Plan de Sucesión','Campaña "CRECER es Posible" · Boost Your Talent']},
-  {n:'5',t:'Marca Empleadora & Comunicación Interna',c:'#7B6FD4',items:['Campaña de Aniversario AJE','Rumbo a la Cima (campaña externa/interna)','Enfoque LOCAL por mercado','Rankings y benchmarks: Great Place to Work · Merco','AJE Influencer · Oportunidades de Desarrollo']},
-  {n:'6',t:'Cultura de Innovación & IA',c:'#0F6E56',items:['Proyecto BIG DEAL — comité de innovación','IA en TH: CRECER+ AI · Talentrix 2.0','Notebook LMS con alimentación TH','5 proyectos IA en procesos clave del negocio','Automatización 20% procesos manuales Q1']},
-  {n:'7',t:'Eficiencia',c:'#B05A0A',items:['Automatización: Nómina · Administración · Horas extras · GeoVictoria','Estructuras Eficientes / Homologación de Puestos global','Talentrix 2.0 — eliminar carga operativa']},
-  {n:'8',t:'Bienestar No Negociable (Sello Audaz)',c:'var(--o)',items:['Checklist mínimos indispensables por instalación (Q2)','Programa Sello Audaz: Infra · Seguridad · Salud · Bienestar · Básicos legales','Q3: Despliegue en línea con mes del valor Audaz','Q4: Acciones correctivas globales · Seguimiento']},
-  {n:'9',t:'Fuerza de Ventas y CEDIs del Futuro',c:'var(--gll)',items:['PAE Virtual — entrenamiento FFVV (Bolivia · CAM · México)','Reconocimiento y Motivación FFVV — Piloto Perú (Norte + PP)','Rituales Culturales en CEDIs','Perfiles: Jefe Célula · Supervisor Ventas · Vendedor · Almacenero','Estructura eficiente: 70% objetivos + 30% competencias']},
-].forEach(p=>{
-  document.getElementById('init-list').innerHTML+=`<div class="pilar" style="background:${p.c}10;border:0.5px solid ${p.c}38"><div class="pilar-h" style="background:${p.c}20"><div class="pilar-n" style="background:${p.c}">${p.n}</div><div class="pilar-t">${p.t}</div></div><div class="pilar-b">${p.items.map(i=>`<div style="font-size:11px;color:rgba(255,255,255,.68);display:flex;gap:6px;padding:2px 0"><span style="color:${p.c};flex-shrink:0">→</span>${i}</div>`).join('')}</div></div>`;
-});
-
-// ─── ROADMAP ────────────────────────────────────────────────
-[
-  {q:'Q2',sub:'ABR–JUN · AHORA',c:'var(--o)',items:[
-    ['Constituir el Comité Global de Cultura','Sin gobernanza el plan siempre pierde contra urgencias'],
-    ['Cascada book a todos los equipos','Cultura 87.7% — el book activa la brecha'],
-    ['Lanzar programa de reconocimiento','84.6% — mayor ROI por menor costo'],
-    ['TriviAJE · Embajadores · Comités países','Retos Q2 del roadmap ARA'],
-    ['Diagnóstico EX + rutas de carrera','72.3% — riesgo principal de fuga'],
-    ['Piloto Score ADN · 30–50 personas','Base del programa de embajadores'],
-  ]},
-  {q:'Q3',sub:'JUL–SEP',c:'var(--gll)',items:[
-    ['Definir e implementar plataforma cultural digital','Canales: 85.3% — amplifica el reconocimiento y cultura'],
-    ['Rediseño del onboarding (90 días)','Herramientas: 10.3% neg — impacto en nuevos ingresos'],
-    ['Rutas de carrera visibles en plataforma digital (por definir)','72.3% — hacerlas visibles cambia la percepción'],
-    ['Sello Audaz — despliegue instalaciones','Mes del valor Audaz · Q3 según roadmap'],
-    ['Pulso Q3 — ¿neutros migraron al verde?','9.7% neutro — nuestro camino al 90%'],
-  ]},
-  {q:'Q4',sub:'OCT–DIC · ROI',c:'var(--gl)',items:[
-    ['Plan compensación e infra por país al board','15.9% neg — sin plan, el silencio empeora'],
-    ['Acciones correctivas Sello Audaz global','Q4 según roadmap · Seguimiento y mantenimiento'],
-    ['Medir ROI cultural — presentar resultados','Orgullo 93.1% + Compromiso 94.3% = inversión'],
-    ['Town Hall global + Premios ADN AJE','eNPS 85.5% — los colaboradores son embajadores'],
-    ['Planificación 2027 — Nivel 4 de madurez','Visión: AJE referente cultural en Latam'],
-  ]},
-].forEach(q=>{
-  document.getElementById('roadmap-qs').innerHTML+=`<div class="tl" style="margin-bottom:10px"><div class="tl-q" style="background:${q.c}"><div class="qn">${q.q}</div><div class="qs">${q.sub}</div></div><div class="tl-items">${q.items.map(i=>`<div class="tl-item"><span>→</span><span style="font-size:11px;color:var(--w);font-weight:500">${i[0]}</span><span style="font-size:10px;color:rgba(255,255,255,.38);margin-left:5px">— ${i[1]}</span></div>`).join('')}</div></div>`;
-});
-
-// ─── ECUACIÓN ────────────────────────────────────────────────
-[
-  {n:'85.7%',t:'Hoy · Q1 2026',s:'Clima actual medido',c:'#B07010'},
-  {n:'+2.5 pts',t:'Reconocimiento + neutros',s:'Q2: Programa reconocimiento · Convierte 50% del 9.7% neutro',c:'var(--gll)'},
-  {n:'+1.5 pts',t:'Desarrollo profesional',s:'Q3: Rutas de carrera visibles · AJE Academy · Plataforma digital',c:'var(--gl)'},
-  {n:'+1.0 pt',t:'Liderazgo coherente',s:'Q2–Q3: Book activado · Workshops líderes · 360°',c:'var(--g)'},
-  {n:'≈90.2%',t:'Meta alcanzada',s:'Sin depender de compensación ni infraestructura',c:'var(--o)'},
-].forEach((s,i)=>{
-  document.getElementById('eq-steps').innerHTML+=`<div style="background:${s.c}33;border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:14px;border:0.5px solid ${s.c}66">${i?`<div style="color:rgba(255,255,255,.25);font-size:12px">↓</div>`:''}<div style="font-size:24px;color:var(--ol);font-family:'Cormorant Garamond',serif;min-width:78px">${s.n}</div><div><div style="font-size:13px;color:var(--w);font-weight:500">${s.t}</div><div style="font-size:11px;color:rgba(255,255,255,.48);margin-top:2px">${s.s}</div></div></div>`;
-});
-
-// ─── EMBAJADORES STEPS ────────────────────────────────────────
-[
-  {n:'1',t:'Nominación',d:'Los pares nominan · El líder valida · No se postula — te reconocen',c:'#534AB7'},
-  {n:'2',t:'Certificación',d:'Workshop 1 día con el Comité · Facilitar conversaciones de valores',c:'var(--gll)'},
-  {n:'3',t:'Activación — 6 meses',d:'Facilitan rituales · Nominan pares · Reportan señales al Comité',c:'var(--o)'},
-  {n:'4',t:'Reconocimiento',d:'Certificado ADN AJE · Impacto en evaluación de carrera',c:'var(--ol)'},
-].forEach(s=>{
-  document.getElementById('emb-steps').innerHTML+=`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,.05)"><div style="width:24px;height:24px;background:${s.c};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--w);font-weight:700;flex-shrink:0">${s.n}</div><div><div style="font-size:12px;color:var(--w);font-weight:500">${s.t}</div><div style="font-size:10px;color:rgba(255,255,255,.45);margin-top:2px">${s.d}</div></div></div>`;
-});
-
-// ─── KPIs POR VALOR ────────────────────────────────────────────
-[
-  {v:'Emprendedor',c:'var(--o)',k:['Propone ≥1 mejora/mes con plan','Llega con solución, no solo el problema','Comparte aprendizaje del error públicamente']},
-  {v:'Soñador',c:'#534AB7',k:['Cuestiona el status quo con preguntas','Propone ideas grandes sin miedo al juicio','Conecta su trabajo con el consumidor final']},
-  {v:'Pasión',c:'var(--red)',k:['Va más allá cuando el equipo lo necesita','Contagia entusiasmo en momentos difíciles','Celebra logros del equipo antes que los propios']},
-  {v:'Audaz',c:'var(--blu)',k:['Decide con información incompleta cuando es necesario','Da feedback difícil con respeto','Propone aunque no sea el experto en la sala']},
-  {v:'Hermandad',c:'var(--gll)',k:['Reconoce a un colega públicamente cada semana','Comparte info que ayuda a otro equipo','Incluye activamente a quien está siendo excluido']},
-].forEach(v=>{
-  document.getElementById('kv-list').innerHTML+=`<div style="border-radius:8px;overflow:hidden;margin-bottom:6px;border-left:4px solid ${v.c};background:rgba(255,255,255,.02)"><div style="padding:8px 12px;background:rgba(255,255,255,.03);font-size:12px;color:var(--w);font-weight:500">Valor: ${v.v}</div><div style="padding:5px 12px 9px">${v.k.map(k=>`<div style="font-size:11px;color:rgba(255,255,255,.62);padding:3px 0;display:flex;gap:6px"><span style="color:${v.c};flex-shrink:0">→</span>${k}</div>`).join('')}</div></div>`;
-});
-
-// ─── BENEFICIOS NIVELES ────────────────────────────────────────
-const lvls=[
-  {n:'🌱',t:'Semilla',s:'40–59',c:'#3A7A48',its:['Badge digital en plataforma cultural (a definir)','AJE Academy — cursos estándar','Viernes salida temprana (1×mes)']},
-  {n:'🥉',t:'Bronce',s:'60–74',c:'#B07010',its:['Todo lo anterior','1 día proyecto libre/trimestre','Mentoría líder regional (1 sesión)','Primera consulta en decisiones de equipo','Formación prioritaria AJE Academy']},
-  {n:'🥈',t:'Plata',s:'75–89',c:'#888888',its:['Todo lo anterior','3 días proyecto libre/trimestre','Mentoría líder regional (3 sesiones)','Carta firmada CEO/COO','Voz en Comité de Cultura','Horario flexible 1 semana/trimestre']},
-  {n:'🥇',t:'Oro',s:'90–100',c:'#C8930A',its:['Todo lo anterior','Representar AJE en evento externo','Historia campaña "Así somos AJE"','Consideración prioritaria nuevos roles','Presentación CEO en Día del ADN AJE']},
-];
-const strip=document.getElementById('lvl-strip');
-let alv=null;
-lvls.forEach((l,i)=>{
-  const el=document.createElement('div');
-  el.className='lvl-item';
-  el.style.background=l.c+'22';
-  el.innerHTML=`<div style="font-size:22px">${l.n}</div><div style="font-size:12px;color:var(--w);font-weight:500;margin:4px 0">${l.t}</div><div style="font-size:9px;color:rgba(255,255,255,.45)">Score ${l.s}</div>`;
-  el.onclick=()=>{
-    alv=i; const det=document.getElementById('lvl-det');
-    det.innerHTML=`<div style="font-size:12px;color:${l.c};font-weight:500;margin-bottom:9px">${l.n} Nivel ${l.t} — Score ${l.s}</div>${l.its.map(it=>`<div style="font-size:12px;color:rgba(255,255,255,.75);display:flex;gap:7px;padding:3px 0"><span style="color:${l.c}">✓</span>${it}</div>`).join('')}`;
-  };
-  strip.appendChild(el);
-});
-document.getElementById('lvl-det').innerHTML=`<div style="font-size:12px;color:rgba(255,255,255,.38)">Toca un nivel para ver los beneficios completos.</div>`;
-
-// ─── KPIs TH 2025 vs 2026 ────────────────────────────────────
-const k25=[
-  {k:'Eficiencia nómina',m:'9.5%',r:'11.5%',c:90,ok:false},{k:'Estructura eficiente',m:'>x2.0',r:'-2.1x',c:70,ok:false},
-  {k:'Rotación voluntaria',m:'18%',r:'25.1%',c:80,ok:false},{k:'Productividad vendedor',m:'$20k',r:'$19.6k',c:90,ok:true},
-  {k:'Productividad Cadena',m:'$32k',r:'$25.1k',c:80,ok:false},{k:'Productividad A&F',m:'$180k',r:'$142k',c:80,ok:false},
-  {k:'Clima Laboral',m:'87%',r:'86%',c:90,ok:false},{k:'Gestión vacaciones',m:'60%',r:'37.5%',c:70,ok:false},
-  {k:'Horas extras',m:'12',r:'12.1',c:90,ok:true},{k:'Equidad',m:'20%',r:'18.1%',c:91,ok:true},
-];
-k25.forEach(k=>{
-  const cc=k.ok?'var(--gll)':'var(--red)';
-  document.getElementById('k25').innerHTML+=`<div class="krow kb" style="grid-template-columns:2fr 1fr 1fr 0.8fr"><div style="font-size:11px;color:rgba(255,255,255,.8)">${k.k}</div><div style="font-size:11px;color:rgba(255,255,255,.45)">${k.m}</div><div style="font-size:11px;color:${cc};font-weight:500">${k.r}</div><div style="font-size:11px;color:${cc};font-weight:600">${k.c}%</div></div>`;
-});
-[
-  {k:'Eficiencia nómina',p:'20%',m:'9.5%',nuevo:false},{k:'Rotación voluntaria',p:'20%',m:'18%',nuevo:false},
-  {k:'Clima Laboral',p:'20%',m:'87%',nuevo:false},{k:'Gestión vacaciones',p:'10%',m:'60%',nuevo:false},
-  {k:'Horas extras',p:'10%',m:'10',nuevo:false},{k:'Productividad vendedor',p:'5%',m:'$20k',nuevo:false},
-  {k:'Productividad Cadena',p:'5%',m:'$28k',nuevo:false},{k:'Productividad A&F',p:'5%',m:'$160k',nuevo:false},
-  {k:'Equidad',p:'5%',m:'20%',nuevo:false},{k:'★ CULTURA / ADN',p:'—',m:'NO EXISTE',nuevo:true},
-].forEach(k=>{
-  document.getElementById('k26').innerHTML+=`<div class="krow kb" style="grid-template-columns:2fr 0.8fr 1fr 0.8fr;${k.nuevo?'background:rgba(232,132,26,.07);border:0.5px solid rgba(232,132,26,.25);border-radius:6px':''}"><div style="font-size:11px;color:${k.nuevo?'var(--o)':'rgba(255,255,255,.78)'};${k.nuevo?'font-weight:600':''}">${k.k}</div><div style="font-size:11px;color:rgba(255,255,255,.45)">${k.p}</div><div style="font-size:11px;color:${k.nuevo?'var(--o)':'rgba(255,255,255,.45)'}">${k.m}</div><div style="font-size:9px;color:${k.nuevo?'var(--o)':'var(--gll)'};font-weight:600">${k.nuevo?'❌ FALTA':'→'}</div></div>`;
-});
-[
-  {k:'Despliegue del Book ADN',w:'% equipos con sesión completada',p:'10%'},
-  {k:'Programa de Reconocimiento',w:'% colaboradores reconocidos/trimestre',p:'10%'},
-  {k:'Comité Cultura — hitos',w:'Constitución + sesiones + informe',p:'5%'},
-  {k:'Score ADN — piloto',w:'100% grupo piloto evaluado Q3',p:'5%'},
-  {k:'eNPS trimestral',w:'% promotores − % detractores ≥50 Q4',p:'5%'},
-].forEach(f=>{
-  document.getElementById('k-falta').innerHTML+=`<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,.05)"><div style="width:26px;height:26px;background:rgba(232,132,26,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--o);font-weight:700;flex-shrink:0">!</div><div style="flex:1"><div style="font-size:12px;color:var(--w);font-weight:500">${f.k}</div><div style="font-size:10px;color:rgba(255,255,255,.4)">${f.w}</div></div><div style="font-size:11px;color:var(--ol);font-weight:600;white-space:nowrap">Peso: ${f.p}</div></div>`;
-});
-</script>
-</body>
-</html>
+AJE
+ADN & CULTURA
+CENTRO DE COMANDO  ·  PROTOCOLO FAMILIAR 7.8(c)
+CLIMA
+85.7%
+
+META 90%
+MAYO 2026
+VISIÓN GENERAL
+🏠
+Dashboard principal
+
+⚡
+La paradoja AJE
+DIAGNÓSTICO
+📊
+Encuesta de clima 2025
+
+🎯
+Los 6 desafíos
+🏢
+Instalaciones — análisis
+
+ESTRATEGIA
+🚀
+AJE 2.0 — Cultura × Negocio
+🫀
+El cuerpo AJE
+🏛️
+6 pilares del negocio
+📈
+Madurez cultural
+PLAN 2026
+🗓️
+7 focos del plan cultura
+📋
+9 pilares TH 2026
+
+🗺️
+Roadmap Q2–Q4
+⚖️
+Ecuación al 90%
+PROGRAMA ADN
+⭐
+Embajadores del ADN
+📐
+KPIs del ADN
+🎁
+Beneficios & niveles
+TH & OBJETIVOS
+🔍
+KPIs TH 2025 vs 2026
+
+CONSEJO DE FAMILIA
+👨‍👩‍👧‍👦
+Rol del Consejo
+"Empezamos siendo familia. Hoy somos +10,000. El ADN no se escala solo — se cuida."
+Centro de Comando — Cultura & ADN AJE 2026
+9,266 respuestas · 10,061 colaboradores · 92.1% participación · Febrero 2026
+85.7%
+Índice de clima global
+Meta 2026: ≥90%
+93.1%
+Orgullo de trabajar en AJE
+El activo más poderoso
+94.3%
+Compromiso organizacional
+El más alto de la encuesta
+85.5
+eNPS — embajadores
+potenciales
+15.9%
+Neg. instalaciones
+Ítem más doloroso
+25.1%
+Rotación voluntaria 2025
+Meta era 18%
+72.3%
+Crecimiento profesional
+Número más bajo
+9.7%
+Segmento neutro
+La palanca al 90%
+"La gente ama AJE a pesar de las condiciones materiales — no gracias a ellas.
+Ese amor es nuestro activo más valioso. Y también una deuda."
+ESTADO DEL PLAN — MAYO 2026
+
+HITOS RECIENTES
+
+✓ Book ADN AJE desplegado
+23 de abril 2026 · 5 valores · 15 comportamientos
+
+Roadmap TH 2026 en revisión — Q2
+9 pilares · Retos Q2 activos · Nuevos retos IA
+
+Embajadores del ADN — piloto Q2
+30–50 personas · 3–4 países · Score ADN
+
+KPIs de cultura: no integrados en CRECER 2026
+Pendiente aprobación · Plan de ajuste listo
+
+Comité Global de Cultura — por constituir
+Necesita mandato del Consejo / liderazgo ejecutivo
+ECUACIÓN AL 90% — RESUMEN
+85.7%
+Hoy
++
++2.5
+Reconoc+neutros
++
++1.5
+Desarrollo
++
++1.0
+Liderazgo
+=
+≈90%
+Meta 2026
