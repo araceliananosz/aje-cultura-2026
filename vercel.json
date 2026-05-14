@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/aje-cultura-dashboard.html" }
+  ]
+}
